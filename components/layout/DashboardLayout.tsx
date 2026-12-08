@@ -479,7 +479,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .sidebar-fixed nav::-webkit-scrollbar{width:6px}.sidebar-fixed nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:9px}
         header button{transition:background .15s,color .15s}
         header button:hover{background:rgba(99,102,241,.08)!important}
-        .dashboard-main h1:not(.px-title):not(.cv-title){letter-spacing:-.025em;font-weight:800!important;background:linear-gradient(90deg,#0F172A,#3730A3 70%,#6D28D9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+        .dashboard-main h1:not(.px-title):not(.cv-title):not([style*="color"]){letter-spacing:-.025em;font-weight:800!important;background:linear-gradient(90deg,#0F172A,#3730A3 70%,#6D28D9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
         .dashboard-main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.dashboard-main select,.dashboard-main textarea{border-radius:12px;transition:border-color .15s,box-shadow .15s}
         .dashboard-main input:not([type=checkbox]):not([type=radio]):focus,.dashboard-main select:focus,.dashboard-main textarea:focus{outline:none;border-color:#818CF8!important;box-shadow:0 0 0 4px rgba(129,140,248,.18)}
         .dashboard-main button{transition:transform .12s,filter .15s,box-shadow .15s}
