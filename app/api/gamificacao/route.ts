@@ -72,13 +72,16 @@ export async function GET(request: NextRequest) {
       if (eEnergia(v.service_type, v.operator)) e.energias += 1; else e.tvs += 1
     }
 
-    // Resultados lançados à mão: entram nos períodos 'mês' e 'Natal' quando o mês cruza o período (não na semana).
+    // Resultados lançados à mão: os que têm dia entram em qualquer período que inclua esse dia (hoje, semana, mês, Natal);
+    // os antigos sem dia entram nos períodos 'mês' e 'Natal' quando o mês cruza o período.
     let ajustes: any[] = []
-    if (periodo !== 'semana' && periodo !== 'hoje') {
+    {
       const mesIni = new Date(Date.UTC(de.getUTCFullYear(), de.getUTCMonth(), 1)).toISOString().slice(0, 10)
-      const { data } = await admin.from('ranking_ajustes').select('id, mes, user_id, nome, tvs, energias, chamadas, nota, fora_ranking')
-        .gte('mes', mesIni).lte('mes', ateIso.slice(0, 10))
-      ajustes = data || []
+      const deDia = deIso.slice(0, 10), ateDia = ateIso.slice(0, 10)
+      const { data } = await admin.from('ranking_ajustes').select('id, mes, dia, user_id, nome, tvs, energias, chamadas, nota, fora_ranking')
+        .gte('mes', mesIni).lte('mes', ateDia)
+      const semDiaConta = periodo !== 'semana' && periodo !== 'hoje'
+      ajustes = (data || []).filter((a: any) => a.dia ? (a.dia >= deDia && a.dia <= ateDia) : semDiaConta)
       for (const a of ajustes) {
         if (a.fora_ranking) continue
         let e = a.user_id ? equipa.get(String(a.user_id)) : null
