@@ -167,7 +167,9 @@ export const leadService = {
     if (errT) throw errT
     let all: Lead[] = (trabalhadas ?? []) as unknown as Lead[]
 
-    let restante = Math.max(0, maxTotal - all.length)
+    // As leads novas aparecem sempre: mesmo quem já tem muitas trabalhadas recebe
+    // pelo menos metade do limite em leads novas (antes as trabalhadas enchiam tudo).
+    let restante = Math.max(maxTotal - all.length, Math.ceil(maxTotal / 2))
     let from = 0
     while (restante > 0) {
       const take = Math.min(PAGE, restante)
